@@ -63,8 +63,11 @@ function matches(game) {
     && normalize(q.value).split(/\s+/).every(word => text.includes(word));
 }
 
+const byName = new Intl.Collator(pl ? "pl" : "en", { sensitivity: "base", numeric: true });
+const sortedGames = [...games].sort((a, b) => byName.compare(a.name, b.name));
+
 function render() {
-  const results = games.filter(matches);
+  const results = sortedGames.filter(matches);
   grid.replaceChildren();
   results.forEach(card);
   document.querySelector("output").textContent = results.length + " / " + games.length;
