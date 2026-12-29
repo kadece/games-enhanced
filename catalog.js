@@ -1,9 +1,9 @@
 const params = new URLSearchParams(location.search);
 const pl = params.get("lang") === "pl";
 const form = document.querySelector("form");
-const {q, genre, platform} = form.elements;
+const {q, genre, platform, reddit} = form.elements;
 const grid = document.querySelector("#games");
-const genres = {strategy:"Strategia", racing:"Wyścigi", management:"Ekonomia", flight:"Lotnictwo"};
+const genres = {strategy:"Strategia", racing:"Wyścigi", management:"Ekonomia", flight:"Lotnictwo", space:"Loty kosmiczne", tactics:"Taktyka", simulation:"Symulacja", action:"Akcja"};
 const label = key => pl && genres[key] || key[0].toUpperCase()+key.slice(1);
 
 if (pl) {
@@ -23,8 +23,10 @@ for (const link of document.querySelectorAll(".languages a")) {
   else link.removeAttribute("aria-current");
 }
 for (const key of [...new Set(games.map(game => game.genre))].sort()) genre.add(new Option(label(key),key));
-for (const os of [...new Set(games.flatMap(game => game.platforms))].sort()) platform.add(new Option(os,os));
+for (const os of [...new Set(games.flatMap(game => game.platforms))].sort()) platform.add(new Option(pl && os === "Browser" ? "Przeglądarka" : os,os));
 for (const input of [q,genre,platform]) input.value = params.get(input.name) || "";
+
+reddit.checked = params.get("source") === "reddit";
 
 function element(parent, tag, value, className) {
   const node = document.createElement(tag);
@@ -49,14 +51,16 @@ function card(game) {
   element(copy,"small",game.original);
   element(copy,"p",(pl && game.pl) || game.en);
   if (game.discussion) element(copy,"a",pl ? "Dyskusja ↗" : "Discussion ↗","discussion").href = game.discussion;
-  element(copy,"div",game.platforms.join(" · "),"platforms");
+  element(copy,"div",game.platforms.map(os => pl && os === "Browser" ? "Przeglądarka" : os).join(" · "),"platforms");
 }
 
 function matches(game) {
-  const text = [game.name,game.original,game.alias,game.year,game.genre,label(game.genre)].join(" ").toLowerCase();
-  return (!genre.value || game.genre === genre.value)
+  const normalize = str => str.toLowerCase().replace(/[’\x27]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  const text = normalize([game.name,game.original,game.alias,game.year,game.genre,label(game.genre)].join(" "));
+  return (!reddit.checked || game.source === "reddit")
+    && (!genre.value || game.genre === genre.value)
     && (!platform.value || game.platforms.includes(platform.value))
-    && q.value.toLowerCase().trim().split(/\s+/).every(word => text.includes(word));
+    && normalize(q.value).split(/\s+/).every(word => text.includes(word));
 }
 
 function render() {
@@ -66,6 +70,7 @@ function render() {
   document.querySelector("output").textContent = results.length + " / " + games.length;
   document.querySelector("#empty").hidden = results.length !== 0;
   const filters = new URLSearchParams();
+  if (reddit.checked) filters.set("source","reddit");
   for (const input of [q,genre,platform]) if (input.value) filters.set(input.name,input.value);
   for (const link of document.querySelectorAll(".languages a")) {
     filters.set("lang",link.lang);

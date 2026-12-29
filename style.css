@@ -54,3 +54,7 @@ footer a{white-space:nowrap}
 @media(max-width:875px){#games{grid-template-columns:repeat(2,minmax(0,1fr))}form{grid-template-columns:1fr 1fr auto}.search{grid-column:1/-1}}
 @media(max-width:590px){#games{grid-template-columns:1fr}.bar{gap:10px;flex-wrap:wrap;padding:12px 0}.brand{font-size:22px}.brand img{width:34px}.suggest{font-size:13px}.languages a{padding:10px 6px;gap:4px}.languages svg{width:19px}.intro{padding:26px 0 22px}form{grid-template-columns:1fr 1fr}select,button{padding:11px 6px;font-size:14px}button{grid-column:1/-1}footer{flex-wrap:wrap}.art{height:132px}}
 @media(max-width:405px){.suggest{order:3;width:100%}h1{font-size:11vw}}
+.source{display:flex;grid-column:1/-1;align-items:center;gap:8px;cursor:pointer;font-weight:650;width:fit-content}
+.source input{flex:none;width:19px;height:19px;accent-color:var(--red);margin:0}
+.source input:focus-visible{outline:2px solid #2773d3}
+h3 a{overflow-wrap:anywhere}
