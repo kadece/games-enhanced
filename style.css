@@ -17,7 +17,7 @@ a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid #2773d3;outline-offset:3px}
 .languages a:focus-visible{outline-offset:-3px}
 .intro{padding:42px 0 30px}
-h1{font:1000 clamp(44px,7.3vw,102px)/1 Arial,sans-serif;letter-spacing:-.078em;margin:0}
+h1{font:800 clamp(44px,7.3vw,102px)/1 Arial,sans-serif;letter-spacing:-.045em;margin:0}
 em{font-style:normal}
 .intro p{font-size:clamp(16px,1.55vw,21px);margin:14px 0 0}
 form{display:grid;grid-template-columns:1fr auto auto auto;gap:12px}

@@ -6,7 +6,9 @@ A static directory of community projects for classic games. Open index.html loca
 
 ## Add a project
 
-Copy an object in [games.js](games.js) and edit its fields. Separate objects with commas. The order of the array sets the order of the cards. Filters and counts update automatically.
+GitHub Pages publishes the root of the **gh-pages** branch. For a direct update, edit [games.js on gh-pages](https://github.com/kadece/games-enhanced/edit/gh-pages/games.js). For changes made on main, merge main into gh-pages to publish.
+
+Copy an object in games.js and edit its fields. Separate objects with commas. The order of the array sets the order of the cards. Filters and counts update automatically.
 
 - Set name, original title, year of the earliest original, genre, platforms, project URL and English description (en).
 - Add pl for a Polish description and plUrl for a Polish project page. Both fall back to English.
