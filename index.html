@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games Enhanced — Classic game ports and remakes</title>
+<meta name="description" content="Discover community ports, remakes and new engines for classic PC and Amiga games. Search by title, genre or platform.">
+<link rel="icon" href="art/pad.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="games.js"></script>
+<script defer src="catalog.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="art/pad.svg" width="46" alt=""> GE<span>+</span></a>
+<a class="suggest" href="https://github.com/kadece/games-enhanced/issues/new?title=Project%20suggestion" data-pl="Zaproponuj grę ↗">Suggest a game ↗</a>
+<nav class="languages" aria-label="Language"><a href="?lang=en" lang="en" hreflang="en" aria-label="English" aria-current="page"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 30 20"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="white" stroke-width="4" d="M0 0l30 20M0 20L30 0"/><path stroke="#c8102e" stroke-width="1.7" d="M0 0l30 20M0 20L30 0"/><path stroke="white" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg>ENG</a><a href="?lang=pl" lang="pl" hreflang="pl" aria-label="Polski"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 30 20"><path fill="white" d="M0 0h30v20H0z"/><path fill="#dc143c" d="M0 10h30v10H0z"/></svg>PL</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<h1>Games <em>Enhanced</em></h1>
+<p data-pl="Klasyczne gry na dzisiejsze komputery. Odkryj fanowskie porty, remaki i nowe silniki.">Classic games on modern machines. Discover fan-made ports, remakes and new engines.</p>
+</div>
+<form role="search">
+<label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input type="search" name="q" aria-label="Search games" placeholder="Search projects or original games…"></label>
+<select name="genre" aria-label="Genre"><option value="" data-pl="Wszystkie gatunki">All genres</option></select>
+<select name="platform" aria-label="Platform"><option value="" data-pl="Wszystkie systemy">All platforms</option></select>
+<button type="reset" data-pl="Wyczyść">Reset</button>
+</form>
+<div class="line"><h2 data-pl="Katalog">Collection</h2><output aria-live="polite"></output></div>
+<section id="games" aria-label="Games"></section>
+<p id="empty" hidden data-pl="Brak wyników. Zmień hasło lub wyczyść filtry.">No matches. Try another title or reset the filters.</p>
+<noscript>Enable JavaScript to search the collection or <a href="https://github.com/kadece/games-enhanced/blob/main/games.js">read the project list</a>.</noscript>
+</main>
+<footer class="wrap"><span data-pl="Rok oznacza premierę oryginału lub pierwszej wymienionej gry. Niektóre projekty wymagają własnej kopii gry.">Years refer to the original game or the earliest game covered. Some projects require your own game files.</span>
+<a href="https://github.com/kadece/games-enhanced">GitHub ↗</a></footer>
+</body></html>
