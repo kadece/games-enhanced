@@ -553,5 +553,21 @@ const games = [
     "source": "reddit",
     "en": "Manage an interstellar empire in a new engine with Vulkan and OpenGL rendering. The macOS version requires a source build.",
     "pl": "Zarządzaj międzygwiezdnym imperium na nowym silniku z obsługą Vulkan i OpenGL. Wersja macOS wymaga kompilacji ze źródeł."
+  },
+  {
+    "name": "Pizza Syndicate Modern",
+    "original": "Pizza Syndicate • Fast Food Tycoon",
+    "year": 1999,
+    "genre": "management",
+    "platforms": [
+      "Windows"
+    ],
+    "art": "city",
+    "color": "#f6cb68",
+    "url": "https://github.com/explay/pizza-syndicate-fast-food-tycoon-modern",
+    "discussion": "https://www.reddit.com/r/abandonware/comments/1yrtdah/i_made_a_mod_for_fast_food_tycoon_pizza_syndicate/",
+    "source": "reddit",
+    "en": "Run the 1999 tycoon sequel on modern Windows in true widescreen with city zoom, cleaner 32-bit graphics and up to 240 fps. Needs your own copy of the game.",
+    "pl": "Uruchom grę ekonomiczną z 1999 roku na współczesnym Windowsie: panoramiczny obraz, zoom miasta, czystsza grafika 32-bitowa i do 240 FPS. Wymaga własnej kopii gry, obsługuje polską wersję 1.02."
   }
 ];
